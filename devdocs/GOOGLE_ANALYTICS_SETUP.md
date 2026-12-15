@@ -104,7 +104,7 @@ export GOOGLE_APPLICATION_CREDENTIALS="/opt/nullrecords/credentials/ga-service-a
 # Development Environment  
 export GA_PROPERTY_ID="3376868194"
 export GA_MEASUREMENT_ID="G-2WVCJM4NKR"
-export GOOGLE_APPLICATION_CREDENTIALS="/Users/greglind/Projects/NullRecords/nullrecords-marketing/ga-credentials.json"
+export GOOGLE_APPLICATION_CREDENTIALS="/Users/greglind/Projects/NullRecords/ForgeWeb/sites/nullrecords-marketing/ga-credentials.json"
 ```
 
 **For persistent configuration, add to `.bashrc` or `.zshrc`**:
