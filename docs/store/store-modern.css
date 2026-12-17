@@ -574,3 +574,20 @@ footer {
   font-size: 0.9rem;
   margin-left: 1rem;
 }
+
+#ogc-pilot {
+  box-sizing: border-box;
+  width: min(52rem, calc(100% - 2rem));
+  margin: 1rem auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #38756c;
+  border-radius: 12px;
+  background: #181c2b;
+  color: #eef2ff;
+  line-height: 1.6;
+}
+#ogc-pilot p { color: inherit; margin: .35rem 0 .6rem; }
+#ogc-pilot strong, #ogc-pilot a { color: #50ffcc; }
+#ogc-pilot a { text-decoration: underline; text-underline-offset: .2em; }
+#ogc-pilot a:hover, #ogc-pilot a:focus-visible { color: white; }
+#ogc-pilot .edition-preview { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #405064; }
