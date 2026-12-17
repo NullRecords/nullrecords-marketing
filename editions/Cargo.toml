@@ -1,0 +1,16 @@
+[package]
+name="nullrecords-editions"
+version="0.1.0"
+edition="2021"
+[lib]
+crate-type=["cdylib"]
+[dependencies]
+soroban-sdk="28"
+stellar-tokens="0.8"
+[profile.release]
+opt-level="z"
+overflow-checks=true
+panic="abort"
+lto=true
+codegen-units=1
+strip="symbols"

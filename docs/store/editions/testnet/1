@@ -1,0 +1,10 @@
+{
+  "name": "The Star · NullRecords Editions · Test 1 of 25",
+  "description": "Stellar testnet demonstration only. Simulated receipt. No sale, download entitlement, copyright or commercial rights.",
+  "image": "https://www.nullrecords.com/store/assets/the-star.png",
+  "network": "testnet",
+  "contract": "CC5IIDDX5NTYLW4UGQA3DWEW3HGG4M7VH4M5NGCH3ZC5SHYLTCPTS4Y5",
+  "serial": 1,
+  "edition_limit": 25,
+  "epub_sha256": "5961edb8a5e75f53ec1b9fa287d1c9e6ac31a075131d463d668997ce24192b4f"
+}

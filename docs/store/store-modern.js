@@ -96,6 +96,7 @@ function renderStoreItem(item) {
     `;
   }
   
+  addOgcOption(div, item);
   if (item.type === 'music') {
     MUSIC_CONTAINER.appendChild(div);
   } else if (item.bob_humanist) {
@@ -189,6 +190,7 @@ window.openBookModal = function(book) {
     actionButtonHTML = `<button class="donate" onclick="buyAndDownload('book', '${book.download_bundle}', ${book.suggested_donation}, '${book.title}')">Buy Now - $${book.suggested_donation.toFixed(2)}</button>`;
   }
   document.getElementById('modalActionButton').innerHTML = actionButtonHTML;
+  addOgcOption(document.getElementById('modalActionButton'), book);
 
   // Audio player for audiobooks
   const audioPlayerEl = document.getElementById('modalAudioPlayer');

@@ -76,6 +76,13 @@
     <p style="margin-top: 0.75rem; font-size: 0.9rem;"><a href="/store/" style="color: #00fff7; text-decoration: none;">&larr; Back to Store</a></p>
   </div>
   <main>
+    <aside id="ogc-pilot" style="max-width:52rem;margin:1rem auto;padding:1rem;border:1px solid #28766c;border-radius:12px;line-height:1.5">
+      <strong style="color:#0fa">OGC pilot</strong>
+      <p>We’re preparing optional OGC payments for ebooks, audiobooks, lossless albums and donations.
+      Where enabled, CollabHub verifies payment before delivery. NullRecords receives 95% and the Open Source Impact Treasury receives 5%. Donations include no download.</p>
+      <a style="color:#0fa" href="https://www.opengreencoin.com/roadmap.html">Follow the pilot ↗</a>
+    </aside>
+    <script src="ogc.js"></script>
     <div class="container">
       <section class="mb-16 bob-section">
         <style>
@@ -211,6 +218,7 @@
         + '<div class="meta" style="font-weight:600; color:#0fa; margin-top: 1rem;">$' + item.suggested_donation.toFixed(2) + '</div>'
         + actionButton;
 
+      addOgcOption(div, item);
       if (item.bob_humanist) {
         BOB_BOOKS_CONTAINER.appendChild(div);
       } else {
@@ -247,6 +255,7 @@
         actionButtonHTML = '<button class="donate" onclick="buyAndDownload(\'book\', \'' + book.download_bundle + '\', ' + book.suggested_donation + ', \'' + book.title + '\')">Buy Now - $' + book.suggested_donation.toFixed(2) + '</button>';
       }
       document.getElementById('modalActionButton').innerHTML = actionButtonHTML;
+      addOgcOption(document.getElementById('modalActionButton'), book);
 
       const audioPlayerEl = document.getElementById('modalAudioPlayer');
       if (audioPlayerEl) {
