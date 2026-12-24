@@ -194,7 +194,7 @@
   <script data-forgeweb-analytics>window.FW_ANALYTICS={"site": "nullrecords", "collector": "https://forgeweb-analytics.forgeweb-analytics-worker.workers.dev/collect"};
 /*! ForgeWeb Analytics | no cookies, no storage, no personal data */
 (function(w,d,n){var s=d.currentScript,c=w.FW_ANALYTICS||{};function a(k){return s&&s.getAttribute("data-"+k)}var t=c.site||a("site"),U=c.collector||a("collector"),L=c.local||(s&&s.hasAttribute("data-local"));if(!t||!U||n.webdriver)return;if(!L&&/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname))return;function S(p){var l=location,q=new URLSearchParams(l.search),u={},r="";["source","medium","campaign","term","content"].forEach(function(k){var v=q.get("utm_"+k);if(v)u[k]=v.slice(0,100)});try{var h=new URL(d.referrer).hostname;if(h!==l.hostname)r=h}catch(e){}var b=JSON.stringify({s:t,p:p||l.pathname,r:r,u:u,w:screen.width});if(!(n.sendBeacon&&n.sendBeacon(U,new Blob([b],{type:"text/plain"}))))fetch(U,{method:"POST",body:b,keepalive:true,credentials:"omit"}).catch(function(){})}if(d.visibilityState==="prerender"){d.addEventListener("visibilitychange",function f(){if(d.visibilityState!=="prerender"){d.removeEventListener("visibilitychange",f);S()}})}else S();w.fwa=S})(window,document,navigator);</script>
-<link rel="stylesheet" href="/assets/css/calendar-product.css">
+<link rel="stylesheet" href="/assets/css/calendar-product.css?v=paper1">
 </head>
 <body>
   <div class="intro-section">
@@ -206,24 +206,48 @@
     </div>
   </div>
   <main>
-<section class="nr-edition" id="thirteen-worlds">
-<img width="512" height="512" src="/assets/img/galactic-calendar.png" alt="Render of the two-ring perpetual calendar with gold world names and ivory day numbers">
-<div><strong>NULLRECORDS • THIRTEEN WORLDS</strong>
-<h2>Star Wars perpetual calendar</h2>
-<p>Turn the outer ring to a new world every 28 days. Move the inner ring each morning. The three-color, 192 mm desktop calendar comes with interchangeable year tiles for 2026–2033.</p>
-<p><strong>$10 USD each</strong> · Made to order, Star Wars only.</p>
+<section class="nr-calendars" id="thirteen-worlds" aria-labelledby="nr-free-heading">
+<div class="nr-free">
+<strong>THIRTEEN WORLDS &nbsp; / &nbsp; FREE DIGITAL EDITIONS</strong>
+<h2 id="nr-free-heading">Make your own calendar for free</h2>
+<p>Choose from Star Wars, Avengers, Star Trek, The Lord of the Rings and Game of Thrones. Use the web calendar or print a PDF at home. The ring kits include year cards and instructions. Cut out the rings, tape down the center and turn by hand.</p>
+<div class="nr-links"><a href="https://nullrecords.github.io/thirteen-worlds-web/#print">Choose a free PDF</a>
+<a href="https://nullrecords.github.io/thirteen-worlds-web/downloads/all-paper-calendars.zip">All 15 PDFs ↓</a>
+<a href="https://nullrecords.github.io/thirteen-worlds-web/downloads/thirteen-worlds.zip">Star Wars 3MFs + PDFs ↓</a>
+<a href="/calendar/">Open web calendar ↗</a></div>
+<p>Have a 3D printer? Get all three Star Wars models free and print them yourself. No purchase or signup required.</p>
+</div>
+<div class="nr-paid"><strong>OPTIONAL PRINT SERVICE</strong><h2>Prefer a copy by mail?</h2><p>We’ll confirm the total and ship date by email before you pay. Shipping and handling are extra. Ship dates exclude transit time.</p></div>
+<div class="nr-options">
+<article class="nr-choice" id="paper-calendars">
+<strong>ALL FIVE FANDOMS</strong>
+<h3>$4 · Paper calendar</h3>
+<p>One full-color calendar on premium matte US Letter cardstock. Ring kits come as two uncut sheets to assemble at home. The 2027 grid is a single year-at-a-glance sheet.</p>
+<div class="nr-ship">
+<label>Fandom<select id="paper-theme"><option>Star Wars</option><option>Avengers</option><option>Star Trek</option><option>The Lord of the Rings</option><option>Game of Thrones</option></select></label>
+<label>Design<select id="paper-format"><option>Two-ring perpetual kit</option><option>Four-ring kit with Terran dates</option><option>2027 grid (one sheet)</option></select></label>
+<label>Quantity <input type="number" id="paper-qty" min="1" max="100" value="1" inputmode="numeric"></label>
+<strong id="paper-price">$4 USD + shipping and handling</strong>
+<p id="paper-window" aria-live="polite">Ask for a ship date with your quote.</p>
+</div>
+<a class="nr-action" id="paper-request" href="mailto:hello@nullrecords.com?subject=Paper%20calendar%20quote">Request paper quote</a>
+<script type="module" src="paper-offer.mjs"></script>
+</article>
+<article class="nr-choice" id="star-wars-print">
+<strong>STAR WARS ONLY</strong>
+<h3>$10 · 3D-printed calendar</h3>
+<p>One two-ring perpetual calendar, 192 mm across, with year tiles for 2026–2033. Made to order on one printer.</p>
+<img width="512" height="512" src="/assets/img/galactic-calendar.png" alt="Digital render of the Star Wars two-ring desk calendar">
 <div class="nr-ship">
 <label>Quantity <input type="number" min="1" max="100" value="1" id="calendar-qty" inputmode="numeric"></label>
 <strong id="calendar-price">$10 USD + shipping and handling</strong>
 <p id="calendar-window" aria-live="polite">Ask for a ship date with your quote.</p>
 <small>One maker, one printer. Allow one business day per calendar. After five calendars in seven days, allow three extra business days to restock filament. Weekends and workshop holidays are excluded.</small>
 </div>
-<p>Ship dates exclude transit time. Send your country and postal code for a final total and shipping window before payment. A quote request does not reserve a slot.</p>
 <script type="module" src="calendar-offer.mjs"></script>
-<a id="calendar-request" class="nr-action" href="mailto:hello@nullrecords.com?subject=Thirteen%20Worlds%20calendar%20order&amp;body=Please%20quote%20one%20%2410%20Star%20Wars%20perpetual%20calendar%20plus%20shipping%20and%20handling.%0ACountry%3A%20%0APostal%20code%3A%20">Request an order quote</a>
-<p>Or email <a href="mailto:hello@nullrecords.com">hello@nullrecords.com</a>. Please leave payment details out of email.</p>
-<p><a href="/calendar/">Open the free web calendar</a> · <a href="https://nullrecords.github.io/thirteen-worlds-web/#print">Free PDF and 3MF files</a></p>
-<small>Unofficial fan design. Image shows a digital render. Physical fit testing is pending.</small></div></section>
+<a id="calendar-request" class="nr-action" href="mailto:hello@nullrecords.com?subject=Thirteen%20Worlds%20calendar%20order&amp;body=Please%20quote%20one%20%2410%20Star%20Wars%20perpetual%20calendar%20plus%20shipping%20and%20handling.%0ACountry%3A%20%0APostal%20code%3A%20">Request 3D print quote</a>
+<small>Unofficial fan design. Digital render shown. Physical fit testing is pending.</small></article></div>
+<p>Questions? Email <a href="mailto:hello@nullrecords.com">hello@nullrecords.com</a> with your country and postal code. Please omit payment details. Quotes do not reserve production slots.</p></section>
     <aside id="ogc-pilot" aria-label="OGC pilot">
       <strong>OGC pilot</strong>
       <p>We’re preparing optional OGC payments for ebooks, audiobooks, lossless WAV albums and donations.
