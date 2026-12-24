@@ -11,3 +11,9 @@
 [id^="product-"]{scroll-margin-top:120px}
 [id^="product-"]:target{outline:2px solid #ffd371;outline-offset:3px}
 @media(max-width:680px){.nr-edition{grid-template-columns:1fr;gap:0}.nr-edition img{max-width:230px}}
+.nr-ship{background:#0c1326;padding:16px;border-radius:12px;line-height:1.45}
+.nr-ship label{display:inline-flex;align-items:center;gap:8px;margin:0 12px 8px 0}
+.nr-ship input{appearance:auto;background:white;color:#101829;border:0;border-radius:6px;font:600 16px system-ui;padding:8px;width:78px}
+.nr-ship #calendar-window{color:#ffd371;font-weight:650;margin:6px 0}
+.nr-ship small{color:#c1ccdc;font:14px/1.5 system-ui}
+#calendar-request:not([href]){opacity:.5;cursor:default}
