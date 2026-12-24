@@ -28,6 +28,7 @@ function updateTicker() {}
 
 function renderStoreItem(item) {
   const div = document.createElement('div');
+  div.id = 'product-' + item.id;
   const isBook = item.type === 'book' || item.type === 'audiobook';
   div.className = isBook ? 'card book-card' : 'card';
   
@@ -114,6 +115,9 @@ function loadStoreItems() {
       BOOK_CONTAINER.innerHTML = '';
       if (BOB_BOOKS_CONTAINER) BOB_BOOKS_CONTAINER.innerHTML = '';
       items.forEach(renderStoreItem);
+      if (location.hash.startsWith('#product-')) {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      }
     });
 }
 
