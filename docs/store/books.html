@@ -75,9 +75,24 @@
     <nav aria-label="Store departments"><a href="/store/">All</a><a href="/store/music.html">Music</a><a href="/store/books.html" aria-current="page">Books</a><a href="/store/#thirteen-worlds">Calendars</a><a href="https://nullrecords.printify.me/">Merch ↗</a></nav>
   </div>
   <main>
+    <section class="launch" id="bobs-book-club" aria-labelledby="club-title">
+      <div class="pitch">
+        <span class="signal">Null Press &nbsp; / &nbsp; 40 seconds</span>
+        <h2 id="club-title" style="font:italic 950 clamp(40px,7vw,88px)/1 system-ui;letter-spacing:-.05em;margin:16px 0;color:var(--cream);text-transform:none">Bob’s <em>Book Club</em></h2>
+        <p>Bob the Somewhat Humanist jumps off the cover of Kafka’s <i>Metamorphosis</i>. Can the kids get him back in the book?</p>
+        <div class="routes"><a href="#editions">Browse the books ↓</a></div>
+      </div>
+      <figure class="broadcast">
+        <video controls playsinline preload="none" width="720" height="1280" poster="/assets/video/bob-reads.jpg" aria-label="Bob’s Book Club, a captioned Null Press comedy">
+          <source src="/assets/video/bob-reads.mp4" type="video/mp4">
+          <track kind="captions" src="/assets/video/bob-reads.vtt" srclang="en" label="English">
+          <a href="/assets/video/bob-reads.mp4">Watch Bob’s Book Club</a>
+        </video>
+      </figure>
+    </section>
     <script src="ogc.js"></script>
     <div class="container">
-      <section class="mb-16 bob-section">
+      <section id="editions" class="mb-16 bob-section">
         <style>
           .bob-section .hero {
             display: flex; align-items: center; justify-content: center; gap: 2rem;
