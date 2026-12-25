@@ -91,9 +91,24 @@
     <nav aria-label="Store departments"><a href="/store/">All</a><a href="/store/music.html" aria-current="page">Music</a><a href="/store/books.html">Books</a><a href="/store/#thirteen-worlds">Calendars</a><a href="https://nullrecords.printify.me/">Merch ↗</a></nav>
   </div>
   <main>
+    <section class="launch" id="turn-it-up" aria-labelledby="music-title">
+      <div class="pitch">
+        <span class="signal">My Evil Robot Army &nbsp; / &nbsp; 44 seconds</span>
+        <h2 id="music-title" style="font:italic 950 clamp(40px,7vw,88px)/1 system-ui;letter-spacing:-.05em;margin:16px 0;color:var(--cream);text-transform:none">Turn It <em>Up!</em></h2>
+        <p>Mom thinks it’s the refrigerator. The kids want it louder. Hear <i>Oscillating Overthruster</i> by My Evil Robot Army.</p>
+        <div class="routes"><a href="#albums">Browse the albums ↓</a></div>
+      </div>
+      <figure class="broadcast">
+        <video controls playsinline preload="none" width="720" height="1280" poster="/assets/video/turn-it-up.jpg" aria-label="Turn It Up! A captioned My Evil Robot Army short">
+          <source src="/assets/video/turn-it-up.mp4" type="video/mp4">
+          <track kind="captions" src="/assets/video/turn-it-up.vtt" srclang="en" label="English">
+          <a href="/assets/video/turn-it-up.mp4">Watch Turn It Up!</a>
+        </video>
+      </figure>
+    </section>
     <script src="ogc.js"></script>
     <div class="container">
-      <section>
+      <section id="albums">
         <h2 class="section-title">Albums</h2>
         <div id="music-items" class="grid"></div>
       </section>
