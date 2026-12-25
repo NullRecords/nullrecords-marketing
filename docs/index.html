@@ -107,50 +107,28 @@
 /*! ForgeWeb Analytics | no cookies, no storage, no personal data */
 (function(w,d,n){var s=d.currentScript,c=w.FW_ANALYTICS||{};function a(k){return s&&s.getAttribute("data-"+k)}var t=c.site||a("site"),U=c.collector||a("collector"),L=c.local||(s&&s.hasAttribute("data-local"));if(!t||!U||n.webdriver)return;if(!L&&/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname))return;function S(p){var l=location,q=new URLSearchParams(l.search),u={},r="";["source","medium","campaign","term","content"].forEach(function(k){var v=q.get("utm_"+k);if(v)u[k]=v.slice(0,100)});try{var h=new URL(d.referrer).hostname;if(h!==l.hostname)r=h}catch(e){}var b=JSON.stringify({s:t,p:p||l.pathname,r:r,u:u,w:screen.width});if(!(n.sendBeacon&&n.sendBeacon(U,new Blob([b],{type:"text/plain"}))))fetch(U,{method:"POST",body:b,keepalive:true,credentials:"omit"}).catch(function(){})}if(d.visibilityState==="prerender"){d.addEventListener("visibilitychange",function f(){if(d.visibilityState!=="prerender"){d.removeEventListener("visibilitychange",f);S()}})}else S();w.fwa=S})(window,document,navigator);</script>
 <link rel="stylesheet" href="/assets/css/calendar-product.css?v=paper1">
+<link rel="stylesheet" href="/assets/css/orbit.css?v=1">
 </head>
-<body class="bg-dark-bg">
-    <!-- Matrix Rain Canvas -->
-    <canvas id="matrix-rain" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.15;"></canvas>
-
-    <!-- Navigation injected by shared-nav.js -->
-
-    <!-- Hero Section -->
-    <section class="hero-gradient py-12 md:py-20 relative z-10" id="hero">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <p class="text-sm md:text-base text-cyber-blue font-mono mb-3 tracking-widest uppercase glow-text">My Evil Robot Army</p>
-                <h1 class="text-3xl md:text-5xl lg:text-6xl font-pixel text-white mb-4 glitch" data-text="Oscillating Overthruster">
-                    <span class="text-gradient">Oscillating Overthruster</span>
-                </h1>
-                <p class="text-2xl font-pixel text-cyber-green glow-text mb-6">OUT NOW</p>
-                <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto font-mono">
-                    DRM-free, lossless, yours forever. No subscriptions, no algorithms.
-                </p>
-
-                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-                    <a href="store/"
-                       class="inline-flex items-center justify-center gap-3 bg-cyber-red hover:bg-opacity-80 text-white font-mono font-bold py-4 px-10 rounded-lg transition-all text-lg shadow-lg shadow-cyber-red/20 hover:shadow-cyber-red/40 hover:scale-105">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-                        Buy Lossless Album
-                    </a>
-                    <a href="https://streamondistro.lnk.to/OscillatingOverthruster" target="_blank" rel="noopener"
-                       class="inline-block border-2 border-cyber-blue text-cyber-blue font-mono py-4 px-8 rounded-lg hover:bg-cyber-blue hover:text-dark-bg transition-all">
-                        Stream Now
-                    </a>
-                    <a href="http://radio.nullrecords.com" target="_blank" rel="noopener"
-                       class="inline-block border-2 border-cyber-green text-cyber-green font-mono py-4 px-8 rounded-lg hover:bg-cyber-green hover:text-dark-bg transition-all">
-                        NullRecords Radio
-                    </a>
-                </div>
-                <p class="text-gray-500 font-mono text-sm">Listen on YouTube, <strong class="text-gray-300">own it forever</strong> from the store.</p>
-            </div>
-        </div>
+<body class="bg-dark-bg orbit landing">
+    <section class="launch" id="hero" aria-labelledby="launch-title">
+      <div class="pitch">
+        <span class="signal">NullRecords presents &nbsp; / &nbsp; 01</span>
+        <h1 id="launch-title">Thirteen<br><em>Worlds</em></h1>
+        <p>A flying saucer? Almost. Turn the rings on a perpetual calendar with 13 months, 28 days each and five fandoms to choose from.</p>
+        <div class="routes"><a href="/store/#thirteen-worlds">Get the calendar ↗</a><a href="#featured-release">Latest music ↓</a></div>
+      </div>
+      <figure class="broadcast" id="flying-saucer">
+        <video controls playsinline preload="none" width="720" height="1280" poster="/assets/video/flying-saucer.jpg" aria-label="A flying saucer? A 45-second calendar comedy with embedded captions">
+          <source src="/assets/video/flying-saucer.mp4?v=bob1" type="video/mp4">
+          <track kind="captions" src="/assets/video/flying-saucer.vtt" srclang="en" label="English">
+          <a href="/assets/video/flying-saucer.mp4?v=bob1">Watch the calendar short</a>
+        </video>
+      </figure>
     </section>
-
     <!-- Main Content -->
-    <main class="py-16 relative z-10">
+    <main class="py-4 relative z-10">
         <!-- Home Page Template - NullRecords -->
-<section class="py-16 relative z-10">
+<section class="py-6 relative z-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Oscillating Overthruster — Featured Release -->
@@ -163,7 +141,7 @@
                     </div>
                     <div>
                         <p class="text-accent font-mono mb-2 text-sm tracking-wider uppercase">My Evil Robot Army</p>
-                        <h3 class="text-2xl font-pixel text-cyber-green mb-4">Out Now</h3>
+                        <h3 class="text-2xl font-pixel text-cyber-green mb-4">Oscillating Overthruster</h3>
                         <p class="text-gray-400 font-mono mb-4">Experimental electronic and nu jazz fused into something entirely new. Own the full lossless album — DRM-free, no subscriptions.</p>
                         <ul class="text-gray-500 font-mono text-sm mb-6 space-y-2">
                             <li class="flex items-start gap-2"><span class="text-cyber-green">✓</span> Lossless quality — WAV/FLAC, not compressed streaming</li>
@@ -171,7 +149,7 @@
                             <li class="flex items-start gap-2"><span class="text-cyber-green">✓</span> Also on Spotify, Apple Music &amp; YouTube</li>
                         </ul>
                         <div class="flex flex-wrap gap-3">
-                            <a href="store/"
+                            <a href="/store/music.html"
                                class="inline-flex items-center gap-2 bg-cyber-red hover:bg-opacity-80 text-white font-mono font-bold py-3 px-8 rounded-lg transition-all shadow-lg shadow-cyber-red/20 hover:shadow-cyber-red/40 hover:scale-105">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
                                 Buy Lossless
@@ -407,43 +385,6 @@
     <!-- Shared Header System -->
     <script src="shared-header.js"></script>
 
-    <!-- Site Configuration and Navigation -->
-    <script src="assets/js/site-config.js"></script>
-    
     <script src="/assets/js/subscribe.js" defer></script>
-
-    <!-- Matrix Rain Script -->
-    <script>
-    (function() {
-        const canvas = document.getElementById('matrix-rain');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-        resize();
-        window.addEventListener('resize', resize);
-        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*".split("");
-        const fontSize = 10, cols = Math.floor(canvas.width / fontSize);
-        const drops = Array.from({length: cols}, () => 1);
-        function draw() {
-            ctx.fillStyle = 'rgba(0,0,0,0.04)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#ff5758';
-            ctx.font = fontSize + 'px monospace';
-            for (let i = 0; i < drops.length; i++) {
-                ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fontSize, drops[i] * fontSize);
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-                drops[i]++;
-            }
-        }
-        setInterval(draw, 35);
-    })();
-
-    function toggleMobileMenu() {
-        document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-    </script>
-    
-    <!-- Site Utilities -->
-    <script src="assets/js/site.js"></script>
 </body>
 </html>

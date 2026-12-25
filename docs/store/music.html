@@ -84,20 +84,13 @@
   <script data-forgeweb-analytics>window.FW_ANALYTICS={"site": "nullrecords", "collector": "https://forgeweb-analytics.forgeweb-analytics-worker.workers.dev/collect"};
 /*! ForgeWeb Analytics | no cookies, no storage, no personal data */
 (function(w,d,n){var s=d.currentScript,c=w.FW_ANALYTICS||{};function a(k){return s&&s.getAttribute("data-"+k)}var t=c.site||a("site"),U=c.collector||a("collector"),L=c.local||(s&&s.hasAttribute("data-local"));if(!t||!U||n.webdriver)return;if(!L&&/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname))return;function S(p){var l=location,q=new URLSearchParams(l.search),u={},r="";["source","medium","campaign","term","content"].forEach(function(k){var v=q.get("utm_"+k);if(v)u[k]=v.slice(0,100)});try{var h=new URL(d.referrer).hostname;if(h!==l.hostname)r=h}catch(e){}var b=JSON.stringify({s:t,p:p||l.pathname,r:r,u:u,w:screen.width});if(!(n.sendBeacon&&n.sendBeacon(U,new Blob([b],{type:"text/plain"}))))fetch(U,{method:"POST",body:b,keepalive:true,credentials:"omit"}).catch(function(){})}if(d.visibilityState==="prerender"){d.addEventListener("visibilitychange",function f(){if(d.visibilityState!=="prerender"){d.removeEventListener("visibilitychange",f);S()}})}else S();w.fwa=S})(window,document,navigator);</script>
+<link rel="stylesheet" href="/assets/css/orbit.css?v=1">
 </head>
-<body>
-  <div class="intro-section">
-    <h2>Music</h2>
-    <p>Lossless nu jazz, lofi, and experimental electronic albums from My Evil Robot Army. DRM-free WAV downloads — the way music was meant to be heard.</p>
-    <p style="margin-top: 0.75rem; font-size: 0.9rem;"><a href="/store/" style="color: #00fff7; text-decoration: none;">&larr; Back to Store</a></p>
+<body class="orbit shop">
+  <div class="shelf"><h1>NullRecords <em>Music</em></h1>
+    <nav aria-label="Store departments"><a href="/store/">All</a><a href="/store/music.html" aria-current="page">Music</a><a href="/store/books.html">Books</a><a href="/store/#thirteen-worlds">Calendars</a><a href="https://nullrecords.printify.me/">Merch ↗</a></nav>
   </div>
   <main>
-    <aside id="ogc-pilot" aria-label="OGC pilot">
-      <strong>OGC pilot</strong>
-      <p>We’re preparing optional OGC payments for ebooks, audiobooks, lossless WAV albums and donations.
-      CollabHub will verify payments before delivery. NullRecords receives 95% and the Open Source Impact Treasury receives 5%. Donations include no download.</p>
-      <a href="https://www.opengreencoin.com/roadmap.html">Follow the pilot ↗</a>
-    </aside>
     <script src="ogc.js"></script>
     <div class="container">
       <section>
@@ -119,6 +112,12 @@
         </div>
       </section>
     </div>
+  <aside id="ogc-pilot" aria-label="OGC pilot">
+      <strong>OGC pilot</strong>
+      <p>We’re preparing optional OGC payments for ebooks, audiobooks, lossless WAV albums and donations.
+      CollabHub will verify payments before delivery. NullRecords receives 95% and the Open Source Impact Treasury receives 5%. Donations include no download.</p>
+      <a href="https://www.opengreencoin.com/roadmap.html">Follow the pilot ↗</a>
+    </aside>
   </main>
 
   <footer>

@@ -178,10 +178,9 @@
      * Load site-config.js which carries dynamic navigation and social data
      */
     function injectSiteConfig() {
-        // Determine the path prefix relative to the current page
-        const depth = (window.location.pathname.match(/\//g) || []).length - 1;
-        const prefix = depth > 1 ? '../'.repeat(depth - 1) : '';
-        injectScript(prefix + 'assets/js/site-config.js', false, true);
+        if (typeof SITE_CONFIG !== 'undefined' ||
+            document.querySelector('script[src$="assets/js/site-config.js"],script[src$="assets/js/site.js"]')) return;
+        injectScript('/assets/js/site-config.js', false, true);
         debug('Site config script injected');
     }
 

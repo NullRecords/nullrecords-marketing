@@ -195,29 +195,28 @@
 /*! ForgeWeb Analytics | no cookies, no storage, no personal data */
 (function(w,d,n){var s=d.currentScript,c=w.FW_ANALYTICS||{};function a(k){return s&&s.getAttribute("data-"+k)}var t=c.site||a("site"),U=c.collector||a("collector"),L=c.local||(s&&s.hasAttribute("data-local"));if(!t||!U||n.webdriver)return;if(!L&&/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname))return;function S(p){var l=location,q=new URLSearchParams(l.search),u={},r="";["source","medium","campaign","term","content"].forEach(function(k){var v=q.get("utm_"+k);if(v)u[k]=v.slice(0,100)});try{var h=new URL(d.referrer).hostname;if(h!==l.hostname)r=h}catch(e){}var b=JSON.stringify({s:t,p:p||l.pathname,r:r,u:u,w:screen.width});if(!(n.sendBeacon&&n.sendBeacon(U,new Blob([b],{type:"text/plain"}))))fetch(U,{method:"POST",body:b,keepalive:true,credentials:"omit"}).catch(function(){})}if(d.visibilityState==="prerender"){d.addEventListener("visibilitychange",function f(){if(d.visibilityState!=="prerender"){d.removeEventListener("visibilitychange",f);S()}})}else S();w.fwa=S})(window,document,navigator);</script>
 <link rel="stylesheet" href="/assets/css/calendar-product.css?v=paper1">
+<link rel="stylesheet" href="/assets/css/orbit.css?v=1">
 </head>
-<body>
-  <div class="intro-section">
-    <h1>NullRecords Store</h1>
-    <p>Discover a curated collection of sci-fi and fantasy public domain books, Nujazz, LoFi original music, and creative works. Every item is a piece of the NullRecords story—crafted for collectors, artists, and music lovers who want to own something rather than rent it.</p>
-    <div style="display: flex; gap: 1.5rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;">
-      <a href="/store/music.html" style="display: inline-block; background: linear-gradient(90deg, #00fff7 60%, #00bfff 100%); color: #181c2b; border: none; border-radius: 2rem; padding: 0.8rem 2rem; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; box-shadow: 0 2px 16px #00fff7a0; letter-spacing: 1px; text-shadow: 0 0 8px #00fff7; transition: all 0.2s;">🎵 Music</a>
-      <a href="/store/books.html" style="display: inline-block; background: linear-gradient(90deg, #ED7512 60%, #ff9933 100%); color: #181c2b; border: none; border-radius: 2rem; padding: 0.8rem 2rem; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; box-shadow: 0 2px 16px #ED751280; letter-spacing: 1px; text-shadow: 0 0 8px #ED7512; transition: all 0.2s;">📚 Books</a>
-    </div>
+<body class="orbit shop">
+  <div class="shelf"><h1>NullRecords <em>Store</em></h1>
+    <nav aria-label="Store departments"><a href="/store/" aria-current="page">All</a><a href="/store/music.html">Music</a><a href="/store/books.html">Books</a><a href="/store/#thirteen-worlds">Calendars</a><a href="https://nullrecords.printify.me/">Merch ↗</a></nav>
   </div>
   <main>
 <section class="nr-calendars" id="thirteen-worlds" aria-labelledby="nr-free-heading">
 <div class="nr-free">
-<strong>THIRTEEN WORLDS &nbsp; / &nbsp; FREE DIGITAL EDITIONS</strong>
-<h2 id="nr-free-heading">Make your own calendar for free</h2>
-<p>Choose from Star Wars, Avengers, Star Trek, The Lord of the Rings and Game of Thrones. Use the web calendar or print a PDF at home. The ring kits include year cards and instructions. Cut out the rings, tape down the center and turn by hand.</p>
+ <div class="pitch"><strong class="signal">Featured &nbsp; / &nbsp; Five fandoms</strong>
+ <h2 id="nr-free-heading">Thirteen <em>Worlds</em></h2>
+ <p>13 months. 28 days each. Turn the rings by hand and swap the year card every January.</p>
+ <div class="routes"><a href="#downloads">Free downloads ↓</a><a href="#print-service">Order a print ↓</a></div></div>
+ <div class="dial"><img src="/assets/img/galactic-calendar.png" alt="Star Wars calendar with rotating rings and interchangeable year tiles"><a href="/#flying-saucer">▶ Watch the short &nbsp; 0:45</a></div>
+</div>
+<div id="downloads"><h2>Print your own</h2>
+<p>Choose Star Wars, Avengers, Star Trek, The Lord of the Rings or Game of Thrones. Each paper kit includes year cards and assembly instructions. The three Star Wars models are also free for 3D printing.</p>
 <div class="nr-links"><a href="https://nullrecords.github.io/thirteen-worlds-web/#print">Choose a free PDF</a>
 <a href="https://nullrecords.github.io/thirteen-worlds-web/downloads/all-paper-calendars.zip">All 15 PDFs ↓</a>
 <a href="https://nullrecords.github.io/thirteen-worlds-web/downloads/thirteen-worlds.zip">Star Wars 3MFs + PDFs ↓</a>
-<a href="/calendar/">Open web calendar ↗</a></div>
-<p>Have a 3D printer? Get all three Star Wars models free and print them yourself. No purchase or signup required.</p>
-</div>
-<div class="nr-paid"><strong>OPTIONAL PRINT SERVICE</strong><h2>Prefer a copy by mail?</h2><p>Request a quote with your country and postal code. We’ll email the total including shipping and handling, an estimated ship date and payment instructions. Your place in the print queue is reserved when you pay. Allow extra time for delivery.</p></div>
+<a href="/calendar/">Open web calendar ↗</a></div></div>
+<div class="nr-paid" id="print-service"><strong>OPTIONAL PRINT SERVICE</strong><h2>Prefer a copy by mail?</h2><p>Request a quote with your country and postal code. We’ll email the total including shipping and handling, an estimated ship date and payment instructions. Your place in the print queue is reserved when you pay. Allow extra time for delivery.</p></div>
 <div class="nr-options">
 <article class="nr-choice" id="paper-calendars">
 <strong>ALL FIVE FANDOMS</strong>
@@ -248,17 +247,6 @@
 <a id="calendar-request" class="nr-action" href="mailto:hello@nullrecords.com?subject=Thirteen%20Worlds%20calendar%20order&amp;body=Please%20quote%20one%20%2410%20Star%20Wars%20perpetual%20calendar%20plus%20shipping%20and%20handling.%0ACountry%3A%20%0APostal%20code%3A%20">Request 3D print quote</a>
 <small>Unofficial fan design. Digital render shown. Physical fit testing is pending.</small></article></div>
 <p>Questions? Email <a href="mailto:hello@nullrecords.com">hello@nullrecords.com</a> with your country and postal code. Please omit payment details. Quotes do not reserve production slots.</p></section>
-    <aside id="ogc-pilot" aria-label="OGC pilot">
-      <strong>OGC pilot</strong>
-      <p>We’re preparing optional OGC payments for ebooks, audiobooks, lossless WAV albums and donations.
-      CollabHub will verify payments before delivery. NullRecords receives 95% and the Open Source Impact Treasury receives 5%. Donations include no download.</p>
-      <a href="https://www.opengreencoin.com/roadmap.html">Follow the pilot ↗</a>
-      <div class="edition-preview">
-        <strong>NullRecords Editions</strong>
-        <p><em>The Star</em> · Test edition 1 of 25. Free to view on Stellar testnet. Unavailable for sale.</p>
-        <a href="https://stellar.expert/explorer/testnet/tx/ed96d3213ade3368187489246ed41f7de5cbe63ebcb59822c59e94b07f37fd9f">View testnet mint ↗</a>
-      </div>
-    </aside>
     <script src="ogc.js"></script>
     <div class="container">
       <section class="mb-16 bob-section">
@@ -341,6 +329,17 @@
         </div>
       </section>
     </div>
+  <aside id="ogc-pilot" aria-label="OGC pilot">
+      <strong>OGC pilot</strong>
+      <p>We’re preparing optional OGC payments for ebooks, audiobooks, lossless WAV albums and donations.
+      CollabHub will verify payments before delivery. NullRecords receives 95% and the Open Source Impact Treasury receives 5%. Donations include no download.</p>
+      <a href="https://www.opengreencoin.com/roadmap.html">Follow the pilot ↗</a>
+      <div class="edition-preview">
+        <strong>NullRecords Editions</strong>
+        <p><em>The Star</em> · Test edition 1 of 25. Free to view on Stellar testnet. Unavailable for sale.</p>
+        <a href="https://stellar.expert/explorer/testnet/tx/ed96d3213ade3368187489246ed41f7de5cbe63ebcb59822c59e94b07f37fd9f">View testnet mint ↗</a>
+      </div>
+    </aside>
   </main>
   
   <!-- Book Preview Modal -->
