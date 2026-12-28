@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which world is your birthday in? · The 5 Fandoms | NullRecords</title>
+<meta name="description" content="Find your birthday across Star Wars, Avengers, Star Trek, The Lord of the Rings and Game of Thrones in the free 13-month calendar.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091122;color:#fff8e6;font:1rem/1.5 system-ui}
+main{max-width:800px;margin:auto;padding:22px 18px 60px}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:32px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+a{color:#ffdb89}header a{text-decoration:none;font-weight:bold}h1{font:normal clamp(2.25rem,7vw,4.6rem)/1.04 Georgia;margin:0;max-width:17ch;text-wrap:balance}
+p,small{color:#c6d1e7}select,button,.go{border-radius:9px;padding:12px;font:inherit;color:inherit;background:#182643;border:1px solid #46557a}
+button,.go{cursor:pointer;font-weight:700;text-decoration:none;background:#ffcf69;color:#0c162b;border:0}
+label{display:grid;gap:5px;color:#dee6f7;font-size:.94rem}form{align-items:end!important}small{display:block;margin-top:10px}
+#answers{display:grid;gap:9px;margin:16px 0 24px}article{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:16px;overflow:hidden;background:#142039;border-radius:12px}
+article img{width:90px;height:88px;object-fit:cover}article span{color:#cad6eb;font-size:.87rem}strong{display:block;font:normal clamp(1.25rem,4vw,1.85rem) Georgia}
+h2{font-size:1rem;color:#ffd071;margin-top:24px}nav{margin:22px 0}button:focus-visible,a:focus-visible{outline:3px solid white}
+@media(max-width:480px){form button{width:100%}label{flex:1}.row{gap:8px}select{padding:8px}header{font-size:.68rem}}
+</style>
+<script data-forgeweb-analytics>window.FW_ANALYTICS={"site": "nullrecords", "collector": "https://forgeweb-analytics.forgeweb-analytics-worker.workers.dev/collect"};
+/*! ForgeWeb Analytics | no cookies, no storage, no personal data */
+(function(w,d,n){var s=d.currentScript,c=w.FW_ANALYTICS||{};function a(k){return s&&s.getAttribute("data-"+k)}var t=c.site||a("site"),U=c.collector||a("collector"),L=c.local||(s&&s.hasAttribute("data-local"));if(!t||!U||n.webdriver)return;if(!L&&/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname))return;function S(p){var l=location,q=new URLSearchParams(l.search),u={},r="";["source","medium","campaign","term","content"].forEach(function(k){var v=q.get("utm_"+k);if(v)u[k]=v.slice(0,100)});try{var h=new URL(d.referrer).hostname;if(h!==l.hostname)r=h}catch(e){}var b=JSON.stringify({s:t,p:p||l.pathname,r:r,u:u,w:screen.width});if(!(n.sendBeacon&&n.sendBeacon(U,new Blob([b],{type:"text/plain"}))))fetch(U,{method:"POST",body:b,keepalive:true,credentials:"omit"}).catch(function(){})}if(d.visibilityState==="prerender"){d.addEventListener("visibilitychange",function f(){if(d.visibilityState!=="prerender"){d.removeEventListener("visibilitychange",f);S()}})}else S();w.fwa=S})(window,document,navigator);</script>
+</head><body><main>
+<header><a href="/">NullRecords</a><span>The 5 Fandoms</span></header>
+<h1>Which world is your birthday in?</h1>
+<p>Pick a date. See where it lands in five different 13-month calendars.</p>
+<form class="row"><label>Month<select id="month"></select></label><label>Day<select id="day"></select></label><label>Calendar year<select id="year"></select></label><button>Find my worlds</button></form>
+<small>No birth year needed. Your date stays on this device.</small>
+<div aria-live="polite"><h2 id="heading"></h2><div id="answers"></div></div>
+<nav><a class="go" id="open" href="/calendar/">Explore all 13 months →</a><a id="paper" href="https://nullrecords.github.io/thirteen-worlds-web/#print">Free PDFs &amp; 3D models</a><a id="shop" href="/store/#thirteen-worlds">Order a print</a></nav>
+<p>Each month has four weeks and starts on a fictional Sunday. Year Day and Leap Day fall outside the weekly cycle. The Earth date stays the same.</p>
+<noscript>Enable JavaScript to convert dates or use the free print editions above.</noscript>
+</main>
+<script type="module">
+import {themes,worlds,galactic} from './worlds.js';
+const $=id=>document.getElementById(id),now=new Date(),m=$('month'),d=$('day'),y=$('year');
+for(let n=0;n<12;n++)m.add(new Option(new Date(2026,n,1).toLocaleString('en-US',{month:'long'}),n));
+for(let n=now.getFullYear()-1;n<=now.getFullYear()+5;n++)y.add(new Option(n,n));
+m.value=now.getMonth();y.value=now.getFullYear();
+function days(){
+ const value=+d.value||1,max=new Date(+y.value,+m.value+1,0).getDate();
+ d.replaceChildren();for(let i=1;i<=max;i++)d.add(new Option(i,i));d.value=Math.min(value,max)
+}
+days();d.value=now.getDate();m.onchange=y.onchange=days;
+function show(){
+ const date=new Date(Date.UTC(+y.value,+m.value,+d.value)),{month,day}=galactic(date.toISOString().slice(0,10));
+ $('heading').textContent=date.toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})+' · '+(day>28?'Outside the weekly cycle':'Month '+(month+1)+' of 13');
+ $('answers').replaceChildren(...themes.map((name,i)=>{
+  const a=document.createElement('article'),img=new Image(),box=document.createElement('div'),label=document.createElement('span'),v=document.createElement('strong');
+  img.alt='';img.src='https://nullrecords.github.io/thirteen-worlds-web/art/'+i+'-'+month+'.svg';
+  label.textContent=name;v.textContent=day===29?'Year Day':day===30?'Leap Day':worlds[name][month]+' '+day;
+  box.append(label,v);a.append(img,box);return a
+ }))
+}
+show();
+document.querySelector('form').onsubmit=e=>{e.preventDefault();show();window.fwa?.('/five/result')};
+for(const id of ['open','paper','shop'])$(id).addEventListener('click',()=>window.fwa?.('/five/'+id));
+</script></body></html>
