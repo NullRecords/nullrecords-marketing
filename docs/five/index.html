@@ -27,6 +27,7 @@ h2{font-size:1rem;color:#ffd071;margin-top:24px}nav{margin:22px 0}button:focus-v
 <div aria-live="polite"><h2 id="heading"></h2><div id="answers"></div></div>
 <nav><a class="go" id="open" href="/calendar/">Explore all 13 months →</a><a id="paper" href="https://nullrecords.github.io/thirteen-worlds-web/#print">Free PDFs &amp; 3D models</a><a id="shop" href="/store/#thirteen-worlds">Order a print</a></nav>
 <p>Each month has four weeks and starts on a fictional Sunday. Year Day and Leap Day fall outside the weekly cycle. The Earth date stays the same.</p>
+<p><a id="watch" href="https://www.youtube.com/shorts/O_59X5a-Rpo">Watch “Mom, Is That a Flying Saucer?” ↗</a> · A 45-second NullRecords family sitcom</p>
 <noscript>Enable JavaScript to convert dates or use the free print editions above.</noscript>
 </main>
 <script type="module">
@@ -52,5 +53,5 @@ function show(){
 }
 show();
 document.querySelector('form').onsubmit=e=>{e.preventDefault();show();window.fwa?.('/five/result')};
-for(const id of ['open','paper','shop'])$(id).addEventListener('click',()=>window.fwa?.('/five/'+id));
+for(const id of ['open','paper','shop','watch'])$(id).addEventListener('click',()=>window.fwa?.('/five/'+id));
 </script></body></html>
