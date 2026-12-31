@@ -26,6 +26,10 @@
     return { href: item.url, label: item.title, newTab: item.open_new_tab };
   });
 
+  if (!links.some(link => link.href === '/software/')) {
+    links.splice(2, 0, { href: '/software/', label: 'Software' });
+  }
+
   // Detect current page for active link highlighting
   const path = window.location.pathname;
   function isActive(href) {
