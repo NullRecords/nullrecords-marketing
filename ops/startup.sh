@@ -11,7 +11,8 @@ PID_DIR="$REPO_ROOT/ops/.pids"
 LOG_DIR="$REPO_ROOT/ops/logs"
 DASHBOARD_HTML="$REPO_ROOT/ops/dashboard.html"
 
-FORGEWEB_DIR="$REPO_ROOT/forgeweb"
+# The shared ForgeWeb this site is checked out in (ForgeWeb/sites/<this repo>)
+FORGEWEB_DIR="${FORGEWEB_DIR:-$(cd "$REPO_ROOT/../.." && pwd)}"
 AI_ENGINE_DIR="$REPO_ROOT/ai-engine"
 DASHBOARD_DIR="$REPO_ROOT/dashboard"
 DOCS_DIR="$REPO_ROOT/docs"

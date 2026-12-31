@@ -38,7 +38,6 @@ nullrecords-website/
 │   ├── outreach_contacts.json
 │   └── outreach_schedule.json
 ├── ai-engine/               # FastAPI backend (media sourcing, AI tagging)
-├── forgeweb/                # Buildly site admin tool (local only, not deployed)
 ├── ops/                     # Service manager (startup.sh)
 ├── devdocs/                 # This documentation directory
 ├── data/                    # Runtime data (opt-outs, etc.)
@@ -49,7 +48,7 @@ nullrecords-website/
 - **`docs/`** - The live GitHub Pages website at nullrecords.com
 - **`dashboard/scripts/`** - Python automation: outreach, daily reports, news monitoring
 - **`ai-engine/`** - FastAPI backend for media sourcing and playlist discovery
-- **`forgeweb/`** - Buildly's ForgeWeb admin tool for managing and deploying the site to GitHub Pages (runs locally, never deployed)
+- **ForgeWeb** - the site admin tool. It is not in this repo: check this repo out in a shared ForgeWeb's `sites/` folder, or set `FORGEWEB_DIR` (runs locally, never deployed)
 - **`ops/`** - Unified service manager for local development
 - **`devdocs/`** - Comprehensive documentation for all systems
 
