@@ -3,7 +3,7 @@ export const worlds = {
   "Star Wars":
     "Tatooine|Naboo|Coruscant|Kamino|Alderaan|Kashyyyk|Mustafar|Geonosis|Yavin|Hoth|Dagobah|Bespin|Endor",
   Marvel:
-    "New York|Wakanda|Asgard|Sokovia|Titan|Sanctum Sanctorum|Kamar-Taj|Madripoor|Knowhere|Vormir|New Asgard|Stark Tower|Avengers Compound",
+    "Queens|Wakanda|Asgard|Sokovia|Titan|Sanctum|Latveria|Madripoor|Knowhere|Vormir|Attilan|Malibu|Manhattan",
   "Star Trek":
     "Vulcan|Risa|Andoria|Bajor|Deep Space Nine|Qo’noS|Romulus|Talos IV|P’Jem|Trill|Nimbus III|San Francisco|Starfleet",
   "The Lord of the Rings":
