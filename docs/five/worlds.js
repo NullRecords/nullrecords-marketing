@@ -7,9 +7,9 @@ export const worlds = {
   "Star Trek":
     "Vulcan|Risa|Andoria|Bajor|Deep Space Nine|Qo’noS|Romulus|Talos IV|P’Jem|Trill|Nimbus III|San Francisco|Starfleet",
   "The Lord of the Rings":
-    "The Shire|Bree|Weathertop|Rivendell|Moria|Lothlórien|Argonath|Rohan|Helm’s Deep|Isengard|Minas Tirith|Mordor|Grey Havens",
+    "Shire|Bree|Weathertop|Rivendell|Moria|Lothlórien|Argonath|Rohan|Hornburg|Isengard|Gondor|Mordor|Mithlond",
   "Game of Thrones":
-    "Winterfell|The Wall|Castle Black|The Eyrie|Riverrun|King’s Landing|Dragonstone|Highgarden|Sunspear|Braavos|Meereen|Valyria|Oldtown",
+    "Winterfell|Hardhome|Nightfort|Eyrie|Riverrun|Blackwater|Dragonstone|Highgarden|Sunspear|Braavos|Meereen|Valyria|Oldtown",
 };
 for (const name in worlds) worlds[name] = worlds[name].split("|");
 export const themes = Object.keys(worlds);
