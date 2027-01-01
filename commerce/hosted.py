@@ -9,7 +9,7 @@ def health():
 
 @app.before_request
 def require_configuration():
-    if request.path == '/health':
+    if request.path == '/health' or request.endpoint == 'arrival':
         return
     if not all(os.environ.get(name) for name in ('STRIPE_SECRET_KEY','STRIPE_WEBHOOK_SECRET','SHOP_DB')):
         abort(503)
