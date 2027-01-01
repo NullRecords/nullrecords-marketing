@@ -242,3 +242,8 @@
     }
     
 })();
+if (new URLSearchParams(location.search).get('utm_source') === 'youtube') {
+  const signalScript = document.createElement('script');
+  signalScript.src = '/signal-visits.js';
+  document.head.appendChild(signalScript);
+}
